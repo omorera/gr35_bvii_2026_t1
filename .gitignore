@@ -1,0 +1,24 @@
+# Entorno virtual de Python
+.venv/
+
+# Entorno local con pipenv (la tarea corre en Docker)
+Pipfile
+Pipfile.lock
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+
+# pytest
+.pytest_cache/
+
+# Archivos que Spark genera al ejecutar
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Jupyter
+.ipynb_checkpoints/
+
+# macOS
+.DS_Store
