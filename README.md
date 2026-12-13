@@ -81,8 +81,6 @@ Se identifican los cinco primeros ciclistas de cada provincia según:
 
 **Desempate:** cuando dos ciclistas tienen el mismo valor, se ordenan por número de cédula ascendente, para obtener un resultado reproducible.
 
-> **Nota:** si todos los ciclistas comparten el mismo número de días de observación, ambos rankings tendrán exactamente el mismo orden, porque el promedio diario es proporcional al total de kilómetros.
-
 ## Ejecución
 
 Ejecutar los comandos desde la carpeta principal `T1`.
