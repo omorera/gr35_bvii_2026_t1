@@ -155,7 +155,7 @@ def test_ejecutar_main_como_script_valida_argumentos(monkeypatch, capsys):
 
 
 def test_init_end_to_end_con_datos_reales(monkeypatch, capsys):
-    """init() carga los CSV, une los datos, imprime km por ciclista y días, y detiene Spark."""
+    """init() carga los CSV, imprime los rankings top 5 por total y por promedio y detiene Spark."""
     detener_sesion_activa()
 
     # Envolvemos create_spark_session para guardar la sesión que usa init().
@@ -173,14 +173,19 @@ def test_init_end_to_end_con_datos_reales(monkeypatch, capsys):
     main.init()
 
     salida = capsys.readouterr().out
-    # Se imprimió la tabla de km totales por ciclista (cedula, nombre, total).
-    for columna in ["cedula", "nombre", "total"]:
-        assert columna in salida
-    # Hay 35 ciclistas y show() muestra 20 por defecto.
-    assert "only showing top 20 rows" in salida
-    # La última línea es la diferencia en días entre la primera
-    # (2026-11-01) y la última (2026-11-30) actividad.
-    assert salida.strip().splitlines()[-1] == "29"
+    # Se imprimieron dos rankings: uno por total y otro por promedio.
+    # Cada tabla tiene una línea de encabezado con sus columnas.
+    encabezados = [linea for linea in salida.splitlines() if "posicion" in linea]
+    assert len(encabezados) == 2
+    for columna in ["cedula", "nombre", "provincia", "total", "posicion"]:
+        assert columna in encabezados[0]
+    for columna in ["cedula", "nombre", "provincia", "promedio", "posicion"]:
+        assert columna in encabezados[1]
+    # Datos con tildes y el líder de San José en el ranking.
+    assert "San José" in salida
+    assert "160202768" in salida
+    # show(35) muestra las 29 filas de cada ranking, sin recortar.
+    assert "only showing" not in salida
 
     # Se creó una sola sesión y quedó detenida al final.
     assert len(sesiones) == 1
