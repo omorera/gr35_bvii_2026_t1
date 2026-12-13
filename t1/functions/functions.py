@@ -18,7 +18,7 @@ RUTA_SCHEMA = StructType([
 
 ACTIVIDAD_SCHEMA = StructType([
     StructField("codigo_ruta", LongType(),   True),
-    StructField("cedula", StringType(), True),
+    StructField("cedula", LongType(), True),
     StructField("fecha", DateType(), True),
 ])
 
