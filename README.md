@@ -17,7 +17,7 @@ T1/
 ├── Data/            # Archivos CSV de entrada
 └── Doc/             # Documentación complementaria
 ```
-
+**
 Flujo de procesamiento
 Cargar los archivos CSV con los esquemas correspondientes.
 Validar los campos necesarios para el análisis.
@@ -25,13 +25,15 @@ Unir los datos de ciclistas, actividades y rutas mediante joins.
 Conservar las actividades válidas, incluso cuando coincidan la fecha y la ruta.
 Agregar los kilómetros recorridos por ciclista y provincia.
 Determinar el período común de observación.
-Calcular el promedio diario y generar el top 5 por provincia.
+Calcular el promedio diario y generar el top 5 por provincia**
+
 Reglas de calidad de datos
 Actividades repetidas: no se eliminan automáticamente los registros con la misma ruta o fecha, ya que un ciclista puede completar la misma ruta varias veces en un día.
 Distancia no disponible: se excluyen del cálculo los registros sin información suficiente para determinar los kilómetros recorridos.
 Provincia no disponible: se excluyen del ranking los ciclistas sin provincia asignada.
 Integridad de las uniones: se debe comprobar que los joins no multipliquen actividades debido a claves duplicadas en las tablas de referencia.
 Estas reglas buscan conservar la actividad legítima y evitar distorsiones en los resultados.
+
 Metodología de cálculo
 1. Kilómetros totales
 Para cada ciclista se suman las distancias de sus actividades válidas:
@@ -45,6 +47,7 @@ dias_observacion = datediff(fecha_maxima, fecha_minima) + 1
 ```
 El `+ 1` permite incluir ambos extremos del intervalo. Por ejemplo, del 1 al 30 de noviembre hay 30 días calendario.
 Importante: la descripción inicial también menciona un período fijo de 30 días. Antes de entregar el proyecto, se debe confirmar cuál regla exige el enunciado y asegurar que el código implemente exactamente esa regla. Si el período es fijo, el denominador debe ser 30; si es dinámico, debe calcularse con las fechas globales de las actividades.
+
 3. Promedio diario
 ```text
 promedio_diario_km = km_totales / dias_observacion
