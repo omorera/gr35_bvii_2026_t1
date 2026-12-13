@@ -17,7 +17,7 @@ T1/
 ├── Data/            # Archivos CSV de entrada
 └── Doc/             # Documentación complementaria
 ```
-> La estructura representa la organización descrita para el proyecto. Ajustar los nombres si difieren de los del repositorio real.
+
 Flujo de procesamiento
 Cargar los archivos CSV con los esquemas correspondientes.
 Validar los campos necesarios para el análisis.
